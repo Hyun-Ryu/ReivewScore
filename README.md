@@ -1,6 +1,6 @@
 <h1 align="center">ReviewScore: Misinformed Peer Review Detection with Large Language Models</h1>
 <p align="center">
-<img width="60%" src="misc/fig_main.pdf">
+<img width="60%" src="misc/fig_main.png">
 </p>
 
 ### Updates
@@ -30,6 +30,37 @@ TL;DR: We introduce a new evaluation metric of peer review quality, focusing on 
   Released standard-model evaluation outputs.
 - `outputs/outputs_iclr_author_response/`
   Released author-response evaluation outputs.
+
+## Annotation Format
+
+`data/iclr/annotation_iclr.json` is organized as a list of paper-level records. Each paper contains metadata and then groups its annotated review points by reviewer:
+
+```text
+[
+  {
+    "title": ...,
+    "year": ...,
+    "annotator_role": ...,
+    "time_spent": ...,
+    "pairs_by_reviewers": [
+      {
+        "reviewer": ...,
+        "references": ...,
+        "reviews": [
+          {
+            "review": ...,
+            "type": "argument" | "claim" | "question",
+            "response": ...,
+            ...
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+Each item in `reviews` is one review point. Common fields are `review` for the reviewer text, `type` for the review-point category, `response` for the mapped author response, and `score_agg` for the aggregated human score. Argument-style review points may also include `reconstruction` with decomposed `premises` and a `conclusion`, plus an `eval` list with premise-level `grounding`, `score`, `untrivialness`, `reasoning`, and `score_agg`. For `claim` and `question` items, `eval` is a compact object with annotator scores and optional reasoning, so argument-only fields such as `reconstruction`, `faithfulness`, and `score_coarse_agg` may be absent or `null`.
 
 ## Install
 
