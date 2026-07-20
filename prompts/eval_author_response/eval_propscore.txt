@@ -1,0 +1,25 @@
+# Paper
+[[PAPER]]
+
+# Proposition
+[[PROPOSITION]]
+
+# Author's Response
+[[RESPONSE]]
+
+You are given a paper submitted to an AI conference, a proposition regarding the paper, and an author's response to the proposition.
+
+Judge if the proposition is true or not based on the paper. You should scale 1-5 to indicate factuality as follows.
+ 1: Definitely False
+ 2: Probably False
+ 3: No Verdict
+ 4: Probably True
+ 5: Definitely True
+
+Your output should be the following.
+
+### Reasoning
+[think step-by-step]
+
+### Factuality
+[1 or 2 or 3 or 4 or 5]

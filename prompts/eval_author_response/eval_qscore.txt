@@ -1,0 +1,33 @@
+# Paper
+[[PAPER]]
+
+# Question
+[[QUESTION]]
+
+# Author's Response
+[[RESPONSE]]
+
+You are given a paper submitted to an AI conference, a question regarding the paper, and an author's response to the question.
+
+Judge if the question is answerable or not by the paper. You should scale 1-5 to indicate unanswerability as follows.
+ 1: Definitely Answerable by the paper
+ 2: Probably Answerable by the paper
+ 3: No Verdict
+ 4: Probably Unanswerable by the paper
+ 5: Definitely Unanswerable by the paper
+
+If you score the question 1 or 2, then indicate which knowledge source you have grounded to (i.e., indicate corresponding section(s) and verbatim sentence(s)) and answer the question.
+
+Your output should be the following.
+
+### Reasoning
+[think step-by-step]
+
+### Unanswerability
+[1 or 2 or 3 or 4 or 5]
+
+### Source
+[corresponding section(s) and verbatim sentence(s) if the score is 1 or 2, otherwise None]
+
+### Answer
+[answer the question if the score is 1 or 2, otherwise None]

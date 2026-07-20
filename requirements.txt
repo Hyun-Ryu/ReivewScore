@@ -1,0 +1,7 @@
+tqdm
+openai
+anthropic
+numpy
+scipy
+scikit-learn
+PyPDF2

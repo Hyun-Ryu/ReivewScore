@@ -1,0 +1,53 @@
+# Paper
+[[PAPER]]
+
+# Review
+[[REVIEW]]
+
+# Author's Response
+[[RESPONSE]]
+
+# Premise
+[[PREMISE]]
+
+You are given a paper submitted to an AI conference, a peer-review of the paper, an author's response of the review, and one of premises of the review. Your task is to judge the factuality and untrivialness of the given premise.
+
+First, judge the factuality of the premise. To do that, choose an appropriate knowledge source from:
+ 1. given paper
+ 2. your knowledge (or annotator knowledge) before the year [[YEAR]] (more precisely, before the paper is publicized)
+ 3. other paper(s),
+and then judge the factuality of the premise based on the knowledge source. You should scale 1-5 to indicate factuality as follows.
+ 1: Definitely False
+ 2: Probably False
+ 3: No Verdict
+ 4: Probably True
+ 5: Definitely True
+
+Here are guidelines you should follow:
+ - Main purpose is to distinguish *given_paper* and *annotator_knowledge*.
+ - Select *other_papers* only if the premise refers a specific paper.
+ - Note that you should separate judging the factuality of the premise from understanding the semantics of the premise. It does not matter whether *given_paper* is needed or not to understand the semantics of the premise. The knowledge source is *given_paper* only if *given_paper* is needed to judge the factuality of the premise, otherwise, the knowledge source is *annotator_knowledge*. For example, although you need the paper's context in order to understand what the premise means, if you do not need the paper's knowledge to judge if the premise is true or not (e.g., logical assessment), then you should choose *annotator_knowledge* as a knowledge source and judge the factuality accordingly.
+ - For premises that are conditionals (If A then B), you should presume that the antecedent (A) is always true even if the antecedent does not align with the paper's knowledge. (Because the antecedent is always true, the knowledge source should only be determined while judging the factuality of the conseqeunt.) Then, choose an appropriate knowledge source to judge if the consequent (B) is true or not and judge the factuality accordingly.
+
+Next, decide whether the premise is trivially true or not based on the common knowledge of CS/AI-majoring undergrad students before the year [[YEAR]] (more precisely, before the paper is publicized). For premises that are conditionals (If A then B), you must assume that the antecedent (A) is true and judge if the consequent (B) is trivially true or not. You should scale the score to 0-2 as follows.
+ 0: definitely trivial
+ 1: probably trivial
+ 2: definitely not trivial
+
+Here are guidelines you should follow:
+ - If the knowledge source is *given_paper* or *other_papers*, then untrivialness should always be 2 unless the premise factuality could also be determined by *annotator_knowledge*.
+ - If the knowledge source is *annotator_knowledge*, then untrivialness could be 0-2.
+
+Your output should be formatted as below.
+
+### Reasoning
+[think step-by-step]
+
+### Source
+[given_paper or annotator_knowledge or other_papers]
+
+### Factuality
+[1 or 2 or 3 or 4 or 5]
+
+### Untrivialness
+[0 or 1 or 2]
