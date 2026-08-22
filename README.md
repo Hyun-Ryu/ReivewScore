@@ -4,6 +4,7 @@
 </p>
 
 ### Updates
+Aug 22, 2026: Our paper is accepted to EMNLP 2026 Findings!
 Jul 20, 2026: The initial version of the code has been released.  
 Sep 25, 2025: Our paper is arxived!
 
